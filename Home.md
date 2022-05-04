@@ -15,5 +15,5 @@ cat dump.sql | docker-compose exec -T db psql -U postgres
 
 ## dev setup
 ```sh
-docker run -p 5432:5432 --name pg-dev --restart unless-stopped -d postgres:alpine postgres -c fsync=off -c full_page_writes=off -c synchronous_commit=OFF -c log_statement=all -c log_destination=stderr
+docker run -p 5432:5432 --name pg-dev --restart unless-stopped -e POSTGRES_PASSWORD=1234 -d postgres:alpine postgres -c fsync=off -c full_page_writes=off -c synchronous_commit=OFF -c log_statement=all -c log_destination=stderr
 ```
